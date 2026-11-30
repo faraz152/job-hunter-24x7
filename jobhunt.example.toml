@@ -1,0 +1,96 @@
+# jobhunt configuration. Copy to `jobhunt.toml` (or run `jobhunt init`).
+# Every section is optional. API keys are NEVER stored here — only the *names*
+# of environment variables that hold them.
+
+[storage]
+path = "data/jobhunt.db"
+
+[http]
+# Several APIs (HN, Reddit, Remote OK) expect a descriptive User-Agent.
+user_agent = "jobhunt/0.1 (+https://github.com/faraz152/job-hunter-24x7)"
+
+[defaults]
+since_days = 30          # the "last 30 days" window
+limit = 200              # soft cap per source per run
+extract_concurrency = 4  # parallel extraction calls (LLM rate limits!)
+
+# ─── Sources ────────────────────────────────────────────────────────────────
+# Keyless sources are on by default; set `enabled = false` to turn one off.
+
+[sources.hn]
+threads = 1              # monthly "Who is hiring?" threads to read
+
+[sources.remoteok]
+# tag = "rust"           # attribution required: link back to Remote OK
+
+[sources.arbeitnow]
+max_pages = 2
+
+[sources.mastodon]
+instances = ["mastodon.social", "fosstodon.org"]
+hashtags = ["hiring", "FediHire"]
+
+[sources.bluesky]
+queries = ["#hiring"]
+
+# ATS boards: list the companies you care about. The slug is in the URL of
+# their careers page (job-boards.greenhouse.io/<slug>, jobs.lever.co/<slug>,
+# jobs.ashbyhq.com/<slug>).
+# [sources.greenhouse]
+# boards = ["stripe", "discord"]
+#
+# [sources.lever]
+# companies = ["example"]
+# eu_companies = []
+#
+# [sources.ashby]
+# orgs = ["example"]
+
+# Needs a free key from developer.adzuna.com (ADZUNA_APP_ID / ADZUNA_APP_KEY).
+# [sources.adzuna]
+# countries = ["us", "gb"]
+
+# Needs your own approved Reddit app (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET).
+# [sources.reddit]
+# subreddits = ["forhire", "remotejs", "rustjob"]
+
+# ─── LLM providers (optional) ───────────────────────────────────────────────
+# Without an LLM, social posts are parsed with built-in rules. With one,
+# extraction handles messy and multi-role posts, and `jobhunt match` scores
+# jobs against your résumé.
+
+[llm]
+# extract = "claude"     # uncomment to use an LLM for social-post extraction
+# match = "claude"       # uncomment to enable `jobhunt match`
+
+[llm.profiles.claude]
+provider = "anthropic"            # key: $ANTHROPIC_API_KEY
+model = "claude-opus-5-5"
+effort = "low"                    # low | medium | high | xhigh | max — low keeps bulk extraction cheap
+# model = "claude-haiku-5-5"      # cheaper option for high-volume extraction
+fallback = []                     # e.g. ["local"] to fall back to Ollama on outages
+
+[llm.profiles.local]
+provider = "ollama"               # no key; http://localhost:11434/v1
+model = "your-local-model"        # whatever you've pulled, e.g. via `ollama pull`
+
+# [llm.profiles.openai]
+# provider = "openai"             # key: $OPENAI_API_KEY
+# model = "your-model-id"
+#
+# [llm.profiles.gemini]
+# provider = "gemini"             # key: $GEMINI_API_KEY (OpenAI-compatible endpoint)
+# model = "your-model-id"
+#
+# [llm.profiles.openrouter]
+# provider = "openrouter"         # key: $OPENROUTER_API_KEY — one key, many models
+# model = "vendor/model-id"
+#
+# Also built in: groq, deepseek, mistral, xai, together.
+# Anything else OpenAI-compatible:
+# [llm.profiles.custom]
+# provider = "openai_compat"
+# base_url = "http://localhost:1234/v1"   # LM Studio, vLLM, LiteLLM, ...
+# api_key_env = "MY_KEY"                  # omit for keyless local servers
+# json_mode = "prompt"                    # schema | object | prompt
+# model = "your-model-id"

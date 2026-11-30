@@ -1,0 +1,25 @@
+[package]
+name = "jobhunt-engine"
+description = "Config loading and the fetch → extract → store pipeline for jobhunt."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+jobhunt-core.workspace = true
+jobhunt-connectors.workspace = true
+jobhunt-extract.workspace = true
+jobhunt-llm.workspace = true
+jobhunt-store.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true

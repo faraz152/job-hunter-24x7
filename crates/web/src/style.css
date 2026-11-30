@@ -1,0 +1,98 @@
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1c1c1a;
+  --muted: #6b6b66;
+  --border: #e3e3de;
+  --accent: #b7410e;
+  --accent-text: #ffffff;
+  --pill: #efefea;
+  --money: #e6f2e8;
+  --money-text: #1f5f2e;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --surface: #1f1f1c;
+    --text: #ececE6;
+    --muted: #a3a39b;
+    --border: #33332e;
+    --accent: #e0703d;
+    --accent-text: #161614;
+    --pill: #2a2a26;
+    --money: #1d3323;
+    --money-text: #9fd8ac;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 860px; margin: 0 auto; padding: 14px 16px;
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+.top nav a { margin-left: 16px; color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 32px 16px; }
+
+input, select, button {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+}
+button, .button {
+  background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+  cursor: pointer; text-decoration: none; display: inline-block; padding: 8px 14px; border-radius: 8px;
+}
+button.secondary, .button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+.search { display: flex; flex-wrap: wrap; gap: 8px; }
+.search input[type=search] { flex: 1 1 260px; min-width: 0; }
+.check { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.fetch { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px; }
+.muted { color: var(--muted); font-size: .9rem; }
+.flash { background: var(--money); color: var(--money-text); padding: 10px 14px; border-radius: var(--radius); }
+.empty { color: var(--muted); text-align: center; padding: 32px 0; }
+
+.results { display: grid; gap: 12px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;
+}
+.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card h2 { font-size: 1.05rem; margin: 0; }
+.card h2 a { color: var(--text); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+.meta { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.snippet { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.src { color: var(--muted); font-size: .85rem; }
+.pill { background: var(--pill); border-radius: 999px; padding: 1px 9px; font-size: .82rem; }
+.pill.money { background: var(--money); color: var(--money-text); }
+.pill.tracked { background: var(--accent); color: var(--accent-text); }
+.track { display: flex; gap: 6px; }
+.track select, .track button { padding: 4px 8px; font-size: .85rem; }
+.more { text-align: center; }
+
+.detail h1 { margin-bottom: 4px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.note { display: flex; gap: 6px; margin: 10px 0; }
+.note input { flex: 1; min-width: 0; }
+.desc {
+  white-space: pre-wrap; overflow-wrap: anywhere; font: inherit;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.column { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.column h2 { font-size: .95rem; text-transform: capitalize; margin: 0 0 8px; }
+.column ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.board-item { display: grid; gap: 4px; border-top: 1px solid var(--border); padding-top: 8px; }
+.note-text { font-size: .85rem; }
