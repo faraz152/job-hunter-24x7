@@ -9,7 +9,7 @@ cargo test --workspace                          # all tests (no network; ~40 tes
 cargo test -p jobhunt-store                     # one crate
 cargo test -p jobhunt-connectors hn::           # one module's tests
 cargo test -p jobhunt-engine --test pipeline    # the end-to-end pipeline test
-cargo clippy --workspace --all-targets          # must stay warning-free
+cargo clippy --workspace --all-targets          # must stay warning-free (CI uses -D warnings)
 cargo fmt --all
 cargo run -p jobhunt-cli -- fetch               # live run against keyless sources
 cargo run -p jobhunt-cli -- search rust --remote

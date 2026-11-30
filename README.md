@@ -1,5 +1,7 @@
 # jobhunt
 
+[![CI](https://github.com/faraz152/job-hunter-24x7/actions/workflows/ci.yml/badge.svg)](https://github.com/faraz152/job-hunter-24x7/actions/workflows/ci.yml)
+
 **Self-hosted job search across job boards *and* social platforms — in Rust, with your own API keys.**
 
 Jobs aren't only on job boards. Many of the best ones are a pipe-delimited comment in Hacker News'

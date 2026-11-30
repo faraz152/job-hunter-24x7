@@ -52,7 +52,7 @@ Remote OK could not be reached from the test environment's network; its parser i
 
 ## Launch checklist (open source)
 - [x] Set the repository URL (github.com/faraz152/job-hunter-24x7) in `Cargo.toml`, the README and the default User-Agent
-- [ ] CI: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` on Linux/macOS/Windows
+- [x] CI: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` on Linux/macOS/Windows, MSRV 1.89 check
 - [ ] Demo GIF of `fetch` → `search` → web UI
 - [ ] Seed good-first-issues: one per new connector in Milestone 2
 - [ ] Show HN post timed with the first-of-month "Who is hiring?" thread
